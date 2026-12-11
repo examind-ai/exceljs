@@ -1,8 +1,9 @@
 # ExcelJS
 
-This cloned repo is a temporary fix for https://github.com/exceljs/exceljs/issues/2972: `FilterColumnXform` throws `Unexpected xml node in parseOpen` when a table column has a filter type it does not model (`dynamicFilter`, `top10`, `colorFilter`, `iconFilter`, `extLst`, ...). This fork ignores those nodes on read instead of throwing.
+This cloned repo holds temporary fixes for loading workbooks that upstream ExcelJS fails on:
 
-Demonstration of the original `dynamicFilter` bug: https://github.com/examind-ai/exceljs-dynamicfilter-bug
+- https://github.com/exceljs/exceljs/issues/2972: `FilterColumnXform` throws `Unexpected xml node in parseOpen` when a table column has a filter type it does not model (`dynamicFilter`, `top10`, `colorFilter`, `iconFilter`, `extLst`, ...). This fork ignores those nodes on read instead of throwing. Demonstration of the original `dynamicFilter` bug: https://github.com/examind-ai/exceljs-dynamicfilter-bug
+- Loading throws `Cannot read properties of undefined (reading 'anchors')` when a chart has a picture placed inside it: Excel stores the chart's user shapes (`c:userShapes`) under `xl/drawings`, which the loader expects to hold only worksheet drawings. This fork skips those parts on read.
 
 [![Build Status](https://github.com/exceljs/exceljs/actions/workflows/tests.yml/badge.svg?branch=master&event=push)](https://github.com/exceljs/exceljs/actions/workflows/tests.yml)
 
