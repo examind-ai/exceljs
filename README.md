@@ -5,8 +5,6 @@ This cloned repo holds temporary fixes for loading workbooks that upstream Excel
 - https://github.com/exceljs/exceljs/issues/2972: `FilterColumnXform` throws `Unexpected xml node in parseOpen` when a table column has a filter type it does not model (`dynamicFilter`, `top10`, `colorFilter`, `iconFilter`, `extLst`, ...). This fork ignores those nodes on read instead of throwing. Demonstration of the original `dynamicFilter` bug: https://github.com/examind-ai/exceljs-dynamicfilter-bug
 - Loading throws `Cannot read properties of undefined (reading 'anchors')` when a chart has a picture placed inside it: Excel stores the chart's user shapes (`c:userShapes`) under `xl/drawings`, which the loader expects to hold only worksheet drawings. This fork skips those parts on read.
 
-It is published as `@examind/exceljs` with a prerelease version (`4.4.0-examind.N`), which npm publishes only with a tag: `npm publish --access public --tag latest`.
-
 [![Build Status](https://github.com/exceljs/exceljs/actions/workflows/tests.yml/badge.svg?branch=master&event=push)](https://github.com/exceljs/exceljs/actions/workflows/tests.yml)
 
 Read, manipulate and write spreadsheet data and styles to XLSX and JSON.
@@ -29,7 +27,7 @@ npm install exceljs
 - Build: `npm run build`
 - Test changes using `npm link`
 - Bump version in package.json
-- Publish: `npm publish --access public`
+- Publish: `npm publish --access public --tag latest` (npm publishes a prerelease version such as `4.4.0-examind.N` only with a tag)
 
 # New Features!
 
